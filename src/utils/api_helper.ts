@@ -1,5 +1,6 @@
 import { configDotenv } from "dotenv";
 import jwt from "jsonwebtoken";
+import crypto from "node:crypto";
 import cookie from 'cookie';
 import { prisma } from "./db";
 import { ActivityType, Prisma, type Users } from "@prisma/client";
@@ -8,7 +9,6 @@ import { redisClient } from "./redis";
 import { User_TypeGuard } from "../types/variables";
 
 let done_initialization = false;
-const alphabets: string = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const REDIS_TIMEOUT = 1000;
 
 export function apiresult_to_status(api_result: any): Response {
@@ -76,7 +76,7 @@ export function get_cookies_from_request(request: Request): Record<string, strin
 
 // Security
 export function generate_user_token(username: string): string {
-    return jwt.sign({ username }, process.env.JWT_SECRET!);
+    return jwt.sign({ username }, process.env.JWT_SECRET!, { expiresIn: "2h" });
 }
 
 export function verify_token_valid(token: string): string | undefined {
@@ -133,12 +133,18 @@ export async function verify_user_data_token(token: string): Promise<[true, true
     return (user_data && !user_data.inactive) ? [true, true, user_data] : [false, undefined, undefined];
 }
 
+export function verify_password(password: string, hash: string): boolean {
+    const a = Buffer.from(password);
+    const b = Buffer.from(hash);
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 export function verify_admin_token(token?: string): boolean {
     return token === process.env.ADMIN_TOKEN;
 }
 
 export function process_server_token(): string {
-    return jwt.sign({ key: process.env.PHP_SERVER_KEY! }, process.env.JWT_SECRET!);
+    return jwt.sign({ key: process.env.PHP_SERVER_KEY! }, process.env.JWT_SECRET!, { expiresIn: "5m" });
 }
 
 export async function verify_captcha_token(token: string): Promise<boolean | APIResultType> {
@@ -192,12 +198,7 @@ export async function check_database_connection(): Promise<boolean> {
 }
 
 export function generate_captcha_token(): string {
-    let result = "";
-    for (let i = 0; i < 100; i++) {
-        result += alphabets[Math.floor(Math.random() * alphabets.length)];
-    }
-
-    return result;
+    return crypto.randomBytes(75).toString("base64url");
 }
 
 export async function record_activity({ ip_address, url, activity_type, user_id }: { ip_address: string, url: string, activity_type: ActivityType, user_id: string }) {

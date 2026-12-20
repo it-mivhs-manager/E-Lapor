@@ -1,6 +1,6 @@
 import type { APIContext } from "astro";
 import { prisma } from "../../../utils/db";
-import { create_response_status, get_cookies_from_request, process_server_token, record_activity, verify_user_data_token } from "../../../utils/api_helper";
+import { create_response_status, del_cache, get_cookies_from_request, process_server_token, record_activity, verify_user_data_token } from "../../../utils/api_helper";
 import { ActivityType, Prisma } from "@prisma/client";
 import { APIResultType } from "../../../utils/api_interface";
 import { account_to_api_privillage, AccountAPIPrivillage } from "../../../types/variables";
@@ -123,6 +123,8 @@ export async function DELETE({ request, clientAddress }: APIContext) {
         return create_response_status(500);
     }
 
+
+    await del_cache("cached-report-data");
 
     // Return OK
     return create_response_status(200);

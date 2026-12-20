@@ -1,5 +1,5 @@
 import type { APIContext } from "astro";
-import { create_response_status, verify_user_data_token, record_activity, process_server_token, create_response_json } from '../../../utils/api_helper';
+import { create_response_status, verify_user_data_token, record_activity, process_server_token, create_response_json, del_cache } from '../../../utils/api_helper';
 import { APIResultType } from "../../../utils/api_interface";
 import { account_to_api_privillage, AccountAPIPrivillage, ReportData_TypeGuard } from "../../../types/variables";
 import { prisma } from "../../../utils/db";
@@ -171,5 +171,6 @@ export async function POST({ request, cookies, clientAddress }: APIContext) {
   }
 
 
+  await del_cache("cached-report-data");
   return create_response_json(update_result);
 }

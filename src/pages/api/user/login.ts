@@ -1,5 +1,5 @@
 import type { APIContext } from "astro";
-import { create_response_cookie, create_response_status, generate_user_token, record_activity } from "../../../utils/api_helper";
+import { create_response_cookie, create_response_status, generate_user_token, record_activity, verify_password } from "../../../utils/api_helper";
 import cookie from 'cookie';
 import { prisma } from "../../../utils/db";
 import sha3 from "js-sha3";
@@ -52,7 +52,7 @@ export async function POST({ request, clientAddress }: APIContext) {
     }
 
     // Verify password
-    if(user.password != sha3.sha3_256(password)) {
+    if(!verify_password(sha3.sha3_256(password), user.password)) {
         return create_response_status(401);
     }
 
@@ -62,6 +62,7 @@ export async function POST({ request, clientAddress }: APIContext) {
         httpOnly: true,
         path: '/',
         sameSite: 'strict',
+        secure: process.env.NODE_ENV === 'production',
         maxAge: 60 * 60 * 2, // 2 hours
     });
     
