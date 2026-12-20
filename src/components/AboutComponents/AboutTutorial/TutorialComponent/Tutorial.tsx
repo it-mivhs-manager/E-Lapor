@@ -8,7 +8,7 @@ export default function TimelineComponent() {
     const events = [
         {
             status:
-                'Klik tombol <i><b>Login</b></i> di kanan atas atau tombol <i><b>Lapor Sekarang</b></i> di bagian Tentang E-Lapor',
+                'Klik tombol <i><b>Login</b></i> di kanan atas atau tombol <i><b>Lapor Sekarang</b></i> di bagian Tentang AyoCare',
         },
         { status: 'Setelah klik tombol akan diarahkan ke halaman login.' },
         {
