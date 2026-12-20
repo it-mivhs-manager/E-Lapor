@@ -9,53 +9,49 @@ import ToastMessage from "../components/GlobalComponents/ToastMessage/ToastMessa
 import CheckConnection from "../components/GlobalComponents/CheckConnection/CheckConnection";
 
 import SpeedInsights from "@vercel/speed-insights/astro";
-import Analytics from '@vercel/analytics/astro'
+import Analytics from "@vercel/analytics/astro";
 
 const { pageType = "form" } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <meta name="description" content="Data manager website for reports that can be used by students in Mitra Industri Vocational HighSchool" />
-    <link rel="icon" href="/img/logoSekolah.png" />
-    <meta name="generator" content={Astro.generator} />
-    <title>E-Lapor Website | SMK Mitra Industri MM2100</title>
-  </head>
-  <body class={pageType === "dashboard" ? "bg-dashboard" : (pageType === "form" ? "bg-form" : "")}>
-    {
-      pageType === "form" && (
-        <div>
-          <div class="wave" />
-          <div class="wave" />
-          <div class="wave" />
-        </div>
-      )
-    }
+        <head>
+                <meta charset="UTF-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+                <meta name="description" content="Data manager website for reports that can be used by students in Mitra Industri Vocational HighSchool" />
+                <link rel="icon" href="/img/logoSekolah.png" />
+                <meta name="generator" content={Astro.generator} />
+                <title>AyoCare | SMK Mitra Industri MM2100</title>
+        </head>
+        <body class={pageType === "dashboard" ? "bg-dashboard" : pageType === "form" ? "bg-form" : ""}>
+                {pageType === "form" && (
+                        <div>
+                                <div class="wave" />
+                                <div class="wave" />
+                                <div class="wave" />
+                        </div>
+                )}
 
-    <slot />
+                <slot />
 
-    {(() => {
-      const url = Astro.url.pathname.split("/")[1];
+                {(() => {
+                        const url = Astro.url.pathname.split("/")[1];
 
-      if(url == "captcha" || url == "") {
-        return <></>;
-      }
+                        if (url == "captcha" || url == "") {
+                                return <></>;
+                        }
 
-      return <>
-        <VerifyAuthentication client:load />
-        <ToastMessage client:only />
-      </>
-    })()}
-    <CheckConnection client:only />
-    
-  </body>
+                        return (
+                                <>
+                                        <VerifyAuthentication client:load />
+                                        <ToastMessage client:only />
+                                </>
+                        );
+                })()}
+                <CheckConnection client:only />
+        </body>
 
-  <SpeedInsights />
-  <Analytics />
+        <SpeedInsights />
+        <Analytics />
 </html>

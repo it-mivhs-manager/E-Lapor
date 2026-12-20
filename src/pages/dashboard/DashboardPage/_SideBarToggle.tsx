@@ -8,7 +8,7 @@ export default function SidebarToggle() {
     className="w-full py-2 flex items-center justify-between gap-4 font-semibold lg:hidden text-white"
   >
     <h1 className="text-white">
-      E-Lapor Dashboard
+      AyoCare Dashboard
     </h1>
     {
       showSidebar

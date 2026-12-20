@@ -193,24 +193,36 @@ export const handleExport = async (setCurrentStep: (step: number) => void, setMa
     const endDatePassed = dateRange[1] ? new Date(dateRange[1].valueOf() + 1000 * 60 * 60 * 24) >= reportDate : true;
 
     //? Filter value
-    const valueFilterPassed = !Object.keys(filter)
-      .map((key) => filter[key as keyof ReportData]?.includes(reporttype_to_string(data[key as keyof ReportData] ?? "")))
+    const valueFilterPassed = !Object.entries(filter)
+      .filter(([, values]) => values && values.length > 0)
+      .map(([key, values]) => values.includes(reporttype_to_string(data[key as keyof ReportData] ?? "")))
       .includes(false);
 
     //? Return the filter
     return startDatePassed && endDatePassed && valueFilterPassed;
   });
 
+  // Always follow the canonical export column order
+  const orderedRows = Object.values(exportable_rows).filter((row) => selectedRows.includes(row));
+  const reportDataOrdered = filteredReportData.map((value) => {
+    let result: string[] = [""];
+    orderedRows.forEach((row) => {
+      result.push((row === "type" ? reporttype_to_string(value[row]) : value[row]?.toString()) ?? "");
+    });
+    return result;
+  });
+  reportDataOrdered.forEach((value, index) => { value[0] = (index + 1).toString(); });
+
+  const formatDate = (value: string) => {
+    if (!value) return "";
+    const date = new Date(value);
+    return Number.isNaN(date.valueOf()) ? value : strftime("%d/%m/%Y", date);
+  };
+
   // Filter out rows
   const resultData: string[][] = [
-    ["No.", ...(selectedRows.map((value) => keyto_table_rows[value]) as string[])],
-    ...filteredReportData.map((value, index) => {
-      let result: string[] = [(index + 1).toString()];
-      selectedRows.forEach((row) => {
-        result.push((row === "type" ? reporttype_to_string(value[row]) : value[row]?.toString()) ?? "");
-      });
-      return result;
-    }),
+    ["No.", ...(orderedRows.map((value) => keyto_table_rows[value]) as string[])],
+    ...reportDataOrdered,
   ];
 
 
@@ -227,8 +239,15 @@ export const handleExport = async (setCurrentStep: (step: number) => void, setMa
   
   // ---- CSV ----
   if (selectedOutputType === ExportOutputType.CSV) {
-    const csvContent = resultData.map((value) => value.map((value2) => `"${value2}"`).join(",")).join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv" });
+    const csvRows = resultData.map((row_value, row_index) =>
+      row_index == 0 ? row_value : row_value.map((col_value, col_index) => (["created_at", "due_date"].includes(orderedRows[col_index - 1]) ? formatDate(col_value) : col_value))
+    );
+    const escapeCsv = (value2: string) => {
+      const text = /^[=+\-@]/.test(value2) ? `'${value2}` : value2;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+    const csvContent = "\uFEFF" + csvRows.map((value) => value.map(escapeCsv).join(",")).join("\r\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
 
     const a = document.createElement("a");
@@ -236,7 +255,7 @@ export const handleExport = async (setCurrentStep: (step: number) => void, setMa
     a.download = `${file_name}.csv`;
 
     return () => {
-      setCurrentStep(resultData.length);
+      setCurrentStep(resultData.length - 1);
       a.click(); // Trigger Download
       URL.revokeObjectURL(url);
     };
@@ -246,14 +265,14 @@ export const handleExport = async (setCurrentStep: (step: number) => void, setMa
   else if (selectedOutputType === ExportOutputType.Excel) {
     const worksheet = XLSX.utils.aoa_to_sheet(
       resultData.map((row_value, row_index) =>
-        row_index == 0 ? row_value : row_value.map((col_value, col_index) => (selectedRows[col_index - 1] == "created_at" ? strftime("%d/%M/%Y", new Date(col_value)) : col_value))
+        row_index == 0 ? row_value : row_value.map((col_value, col_index) => (["created_at", "due_date"].includes(orderedRows[col_index - 1]) ? formatDate(col_value) : col_value))
       )
     );
     const workbook = XLSX.utils.book_new(); // Create new excel file
     XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1"); // Add sheet
 
     return () => {
-      setCurrentStep(resultData.length);
+      setCurrentStep(resultData.length - 1);
       XLSX.writeFile(workbook, `${file_name}.xlsx`); // Trigger download
     };
   } 
@@ -267,12 +286,13 @@ export const handleExport = async (setCurrentStep: (step: number) => void, setMa
     });
 
     const bodyResult = resultData.slice(1);
-    const image_indexes = [selectedRows.indexOf("image") + 1, selectedRows.indexOf("image_after_finish") + 1];
+    const image_indexes = [orderedRows.indexOf("image") + 1, orderedRows.indexOf("image_after_finish") + 1];
 
     if(image_indexes.some((image) => image !== 0) && !otherOption.usingLinkInsteadOfImage) {
       // Convert image URL to base64
       const toBase64 = async (url: string) => {
         const res = await fetch(url, { mode: "cors" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const blob = await res.blob();
         return new Promise((resolve) => {
           const reader = new FileReader();
@@ -289,7 +309,12 @@ export const handleExport = async (setCurrentStep: (step: number) => void, setMa
           if(!image_indexes.includes(index2) || !bodyResult[index1][index2].includes("http")) continue;
 
           setCurrentStep(current_step);
-          bodyResult[index1][index2] = ({ image: (await toBase64(bodyResult[index1][index2])) } as any);
+          try {
+            bodyResult[index1][index2] = ({ image: (await toBase64(bodyResult[index1][index2])) } as any);
+          }
+          catch (err) {
+            console.error(`Failed to load image, keeping link instead. Error: ${err}`);
+          }
           
           await new Promise((res, rej) => {
             setTimeout(() => {

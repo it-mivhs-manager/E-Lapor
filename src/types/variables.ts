@@ -138,31 +138,35 @@ export const table_rows: {
 export const exportable_rows: {
     [key: string]: (keyof ReportData)
 } = {
-    "Status": "status",
-    "Kategori": "type",
-    "Nama": "submitted_by",
-    "PIC": "pic_name",
-    "Laporan": "message",
-    "Kampus": "campus",
-    "Lokasi": "location_name",
     "Tanggal": "created_at",
-    "Bukti Temuan": "image",
-    "Bukti Selesai": "image_after_finish"
+    "Lokasi": "location_name",
+    "Kampus": "campus",
+    "Nama Pelapor": "submitted_by",
+    "Laporan/Temuan": "message",
+    "Pic Ruangan": "pic_name",
+    "Kategori Perbaikan": "type",
+    "Pic Perbaikan": "follow_up_name",
+    "Due Date": "due_date",
+    "Before": "image",
+    "After": "image_after_finish",
+    "Status": "status"
 }
 
 export const keyto_table_rows: Partial<{
     [key in (keyof ReportData)]: string
 }> = {
-    "status": "Status",
     "created_at": "Tanggal",
-    "submitted_by": "Nama Pelapor",
-    "message": "Laporan",
     "location_name": "Lokasi",
-    "pic_name": "PIC",
-    "type": "Kategori",
     "campus": "Kampus",
-    "image": "Bukti Temuan",
-    "image_after_finish": "Bukti Selesai"
+    "submitted_by": "Nama Pelapor",
+    "message": "Laporan/Temuan",
+    "pic_name": "Pic Ruangan",
+    "type": "Kategori Perbaikan",
+    "follow_up_name": "Pic Perbaikan",
+    "due_date": "Due Date",
+    "image": "Before",
+    "image_after_finish": "After",
+    "status": "Status"
 }
 
 // Other things

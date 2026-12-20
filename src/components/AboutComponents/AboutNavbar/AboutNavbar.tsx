@@ -22,7 +22,7 @@ export default function AboutNavbar() {
         className="text-md md:text-2xl font-semibold tracking-wide flex items-center gap-2"
       >
         <img src="/img/logoSekolah.png" className="w-8 h-8" alt="Logo Sekolah" />
-        E-LAPOR
+        AyoCare
       </a>
 
       {/* Login Button */}

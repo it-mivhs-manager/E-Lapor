@@ -1,6 +1,6 @@
 import { RateLimiterMemory } from 'rate-limiter-flexible';
 import type { MiddlewareHandler } from 'astro';
-import { check_database_connection, create_response_status, first_initialization, verify_user_data_token } from "./utils/api_helper";
+import { create_response_status, first_initialization, verify_user_data_token } from "./utils/api_helper";
 
 const rateLimiterMemory = new RateLimiterMemory({
     points: 50, // Max 50 requests
@@ -9,12 +9,6 @@ const rateLimiterMemory = new RateLimiterMemory({
 
 export const onRequest: MiddlewareHandler = async (context, next) => {
     await first_initialization();
-    console.log(context.url.href);
-
-    if (context.url.href.includes("api/") && !(await check_database_connection())) {
-        return create_response_status(503);
-    }
-
     if (context.url.href.includes("api/") && (!context.url.href.includes("/captcha") && !context.url.href.includes("/login"))) {
         // Now, Let's verify the user is already log in or not.
         const user_login_token = context.cookies.get("user_token")?.value;
