@@ -81,15 +81,15 @@ export default  function UsePICReportCountHookEffect() {
       data: number[]
     }[] = [
       {
-        name: "Completed",
+        name: "Closed",
         data: [],
       },
       {
-        name: "Not Started",
+        name: "Open",
         data: [],
       },
       {
-        name: "In Process",
+        name: "On Process",
         data: [],
       }
     ];
