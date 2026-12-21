@@ -30,8 +30,8 @@ export default function ExportPage() {
       seconds = Math.floor(reportData.length * 2.5);
     }
 
-    if(insight.totalReportPerStatus.Complete && selectedRows.includes("image_after_finish") && !otherOption.usingLinkInsteadOfImage) {
-      seconds += Math.floor(insight.totalReportPerStatus.Complete * 2.5);
+    if(insight.totalReportPerStatus.Closed && selectedRows.includes("image_after_finish") && !otherOption.usingLinkInsteadOfImage) {
+      seconds += Math.floor(insight.totalReportPerStatus.Closed * 2.5);
     }
 
     const result = seconds_to_general_time(seconds);

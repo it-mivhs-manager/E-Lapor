@@ -56,7 +56,7 @@ export default function ReportCountChart() {
     },
     fill: {
       opacity: 1,
-      colors: [statusColorHex[ReportStatus.Complete], statusColorHex[ReportStatus.Hold], statusColorHex[ReportStatus.NotStarted], statusColorHex[ReportStatus.InProcess]],
+      colors: [statusColorHex[ReportStatus.Closed], statusColorHex[ReportStatus.Open], statusColorHex[ReportStatus.OnProcess]],
     },
     legend: {
       position: "top",

@@ -259,7 +259,7 @@ export function UseReportStatisticsEffect() {
         result.totalReportLastMonth += 1;
       }
 
-      if (data.status != ReportStatus.Complete && (report_date.getMonth() < currentMonth || report_date.getFullYear() < currentYear)) {
+      if (data.status != ReportStatus.Closed && (report_date.getMonth() < currentMonth || report_date.getFullYear() < currentYear)) {
         result.notCompletedReportPreviousMonth += 1;
       }
 

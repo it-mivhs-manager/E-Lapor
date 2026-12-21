@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { useEffect } from "react";
 import UsePICRankHookEffect, { usePICRankHook } from "./usePICRankHook";
+import type { ApexAxisChartSeries } from "apexcharts";
 
 const maxPICReportCountPerPage = 15;
 
@@ -25,19 +26,15 @@ export const usePICReportCountHook = create<usePICReportCountType>((set) => {
   return {
     picReportCountSeries: [
       {
-        name: "Completed",
+        name: "Closed",
         data: [],
       },
       {
-        name: "Hold",
+        name: "Open",
         data: [],
       },
       {
-        name: "Not Started",
-        data: [],
-      },
-      {
-        name: "In Process",
+        name: "On Process",
         data: [],
       },
     ],
@@ -88,10 +85,6 @@ export default  function UsePICReportCountHookEffect() {
         data: [],
       },
       {
-        name: "Hold",
-        data: [],
-      },
-      {
         name: "Not Started",
         data: [],
       },
@@ -104,10 +97,9 @@ export default  function UsePICReportCountHookEffect() {
 
     sortedPICData.slice((page-1)*maxPICReportCountPerPage, page*maxPICReportCountPerPage).forEach((picData, index) => {
       resultNames.push(picData.name);
-      resultSeries[0].data.push(picData.reportCountByStatus["Complete"]);
-      resultSeries[1].data.push(picData.reportCountByStatus["Hold"]);
-      resultSeries[2].data.push(picData.reportCountByStatus["NotStarted"]);
-      resultSeries[3].data.push(picData.reportCountByStatus["InProcess"]);
+      resultSeries[0].data.push(picData.reportCountByStatus["Closed"]);
+      resultSeries[1].data.push(picData.reportCountByStatus["Open"]);
+      resultSeries[2].data.push(picData.reportCountByStatus["OnProcess"]);
     })
 
     setPICReportCountSeries(resultSeries);

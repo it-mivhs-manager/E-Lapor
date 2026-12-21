@@ -92,10 +92,9 @@ export default function UsePICRankHookEffect() {
         rank: 0,
         reportCountTotal: 0,
         reportCountByStatus: {
-          Complete: 0,
-          Hold: 0,
-          InProcess: 0,
-          NotStarted: 0
+          Closed: 0,
+          OnProcess: 0,
+          Open: 0
         }
       }
     });

@@ -5,7 +5,7 @@ export const error_message: {
   [key in APIResultType]: {
     title: string,
     detail: string,
-    severity: ToastMessage["severity"]
+    severity: ToastMessage["severity"];
   }
 } = {
   "No Error": {
@@ -48,4 +48,4 @@ export const error_message: {
     detail: "Maaf, Silahkan tunggu beberapa menit untuk mengguanakan website ini lagi.",
     severity: "error"
   }
-}
+};

@@ -87,7 +87,7 @@ export default function useReporterRankHookEffect() {
 
       result[data.account_name].totalReports += 1;
 
-      if(data.status === ReportStatus.Complete) {
+      if(data.status === ReportStatus.Closed) {
         result[data.account_name].totalCompletedReports += 1;
       }
     });

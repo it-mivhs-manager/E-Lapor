@@ -98,10 +98,9 @@ export default function WelcomePage() {
             {/* Report Summary */}
             <div className="text-white flex flex-col md:flex-row gap-4">
                 <DataReport status="Default" title="Total" icon="pi-file" value={getCount("Total")} />
-                <DataReport status="Complete" title="Complete" icon="pi-check-circle" value={getCount(ReportStatus.Complete)} />
-                <DataReport status="Hold" title="Hold" icon="pi-refresh" value={getCount(ReportStatus.Hold)} />
-                <DataReport status="InProcess" title="Process" icon="pi-spinner" value={getCount(ReportStatus.InProcess)} />
-                <DataReport status="NotStarted" title="Not Started" icon="pi-ban" value={getCount(ReportStatus.NotStarted)} />
+                <DataReport status="Closed" title="Closed" icon="pi-check-circle" value={getCount(ReportStatus.Closed)} />
+                <DataReport status="OnProcess" title="Process" icon="pi-spinner" value={getCount(ReportStatus.OnProcess)} />
+                <DataReport status="Open" title="Not Started" icon="pi-ban" value={getCount(ReportStatus.Open)} />
             </div>
         </section>
     );

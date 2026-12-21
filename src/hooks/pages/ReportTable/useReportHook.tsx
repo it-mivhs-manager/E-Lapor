@@ -73,7 +73,7 @@ export const useReportDetailHook = create<useReportDetailHookType>((set, get) =>
       // Disable delete button
       set(() => ({ deleteDisabled: true }));
 
-      if (reportData?.find((data) => data.id == id)?.status === ReportStatus.InProcess) {
+      if (reportData?.find((data) => data.id == id)?.status === ReportStatus.OnProcess) {
         alert("Tidak bisa menghapus laporan yang sudah di follow up");
         set(() => ({ deleteDisabled: false }));
         return;
@@ -318,8 +318,7 @@ export function ReportHookEffect() {
 
 // Utility constants
 export const statusColors = {
-  NotStarted: "bg-red-300 text-red-800",
-  InProcess: "bg-yellow-300 text-yellow-800",
-  Complete: "bg-green-300 text-green-800",
-  Hold: "bg-blue-300 text-blue-800",
+  Open: "bg-red-300 text-red-800",
+  OnProcess: "bg-yellow-300 text-yellow-800",
+  Closed: "bg-green-300 text-green-800"
 };
