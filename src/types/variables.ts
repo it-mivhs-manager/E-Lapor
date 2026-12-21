@@ -16,10 +16,9 @@ export enum ReportType {
 }
 
 export enum ReportStatus {
-    NotStarted = "NotStarted",
-    InProcess = "InProcess",
-    Complete = "Complete",
-    Hold = "Hold"
+    Open = "Open",
+    OnProcess = "OnProcess",
+    Closed = "Closed"
 }
 
 export enum Campus {
@@ -34,7 +33,7 @@ export enum Campus {
 }
 
 export function reporttype_to_string(data: any): string {
-    return data == "VR" ? "5R" : data.toString()
+    return data == "VR" ? "5R" : data.toString();
 }
 
 export function string_to_reporttype(data?: string): ReportType | undefined {
@@ -124,7 +123,7 @@ export type Notification = z.infer<typeof Notification_TypeGuard>;
 
 // Table variables
 export const table_rows: {
-    [key: string]: (keyof ReportData)
+    [key: string]: (keyof ReportData);
 } = {
     "Status": "status",
     "Nama": "submitted_by",
@@ -133,10 +132,10 @@ export const table_rows: {
     "Kampus": "campus",
     "Lokasi": "location_name",
     "Tanggal": "created_at",
-}
+};
 
 export const exportable_rows: {
-    [key: string]: (keyof ReportData)
+    [key: string]: (keyof ReportData);
 } = {
     "Tanggal": "created_at",
     "Lokasi": "location_name",
@@ -150,7 +149,7 @@ export const exportable_rows: {
     "Before": "image",
     "After": "image_after_finish",
     "Status": "status"
-}
+};
 
 export const keyto_table_rows: Partial<{
     [key in (keyof ReportData)]: string
@@ -167,14 +166,13 @@ export const keyto_table_rows: Partial<{
     "image": "Before",
     "image_after_finish": "After",
     "status": "Status"
-}
+};
 
 // Other things
 export const statusColorHex: Record<string, string> = {
-    NotStarted: "#fca5a5", // Tailwind bg-red-300
-    InProcess: "#fde047",  // Tailwind bg-yellow-300
-    Complete: "#86efac",   // Tailwind bg-green-300
-    Hold: "#93c5fd",       // Tailwind bg-blue-300
+    Open: "#fca5a5", // Tailwind bg-red-300
+    OnProcess: "#fde047",  // Tailwind bg-yellow-300
+    Closed: "#86efac",   // Tailwind bg-green-300
     Abnormality: "#f3d262",
     "5R": "#7750a5",
     Safety: "#ea8557"
@@ -194,7 +192,7 @@ export const ExportOutputTitles = [
 
 export enum AccountAPIPrivillage {
     AllPrivillages = "AllPrivillages",
-    
+
     // User Related Privillage
     CreateUser = "CreateUser",
     UpdateUser = "UpdateUser",
@@ -213,7 +211,7 @@ export enum AccountAPIPrivillage {
     CreatePIC = "CreatePIC",
     UpdatePIC = "UpdatePIC",
     DeletePIC = "DeletePIC",
-    
+
     // Umm Related Privillage
     ReportStatisticsPage = "ReportStatisticsPage",
     PICStatisticsPage = "PICStatisticsPage",
@@ -267,7 +265,7 @@ export interface MenuItem {
     label: string;
     icon: string;
     description: string;
-    privillage?: AccountAPIPrivillage
+    privillage?: AccountAPIPrivillage;
 }
 
 export interface MenuItemGroup {
@@ -278,25 +276,25 @@ export interface MenuItemGroup {
         label: string;
         icon: string;
         description: string;
-        privillage?: AccountAPIPrivillage
-    }[]
+        privillage?: AccountAPIPrivillage;
+    }[];
 }
 
-export const menuItems: (MenuItem|MenuItemGroup)[] = [
-    { 
+export const menuItems: (MenuItem | MenuItemGroup)[] = [
+    {
         id: 0,
         label: "Home",
         icon: "pi pi-home",
         description: "Kembali ke menu utama untuk melihat navigasi ke tempat-tempat lain"
     },
-    { 
+    {
         id: 1,
         label: "Table",
         icon: "pi pi-table",
         privillage: AccountAPIPrivillage.GetReport,
         description: "Lihat dan kelola data laporan yang disimpan"
     },
-    { 
+    {
         label: "Statistics",
         icon: "pi pi-chart-pie",
         items: [
@@ -316,14 +314,14 @@ export const menuItems: (MenuItem|MenuItemGroup)[] = [
             }
         ]
     },
-    { 
+    {
         id: 3,
         label: "Export",
         icon: "pi pi-file-export",
         privillage: AccountAPIPrivillage.ExportPage,
         description: "Download data yang telah terekam sistem"
     },
-    { 
+    {
         id: 4,
         label: "Users",
         icon: "pi pi-user",
@@ -337,7 +335,7 @@ export const menuItems: (MenuItem|MenuItemGroup)[] = [
         privillage: AccountAPIPrivillage.UpdatePIC,
         description: "Lihat ruangan dan ubah PIC yang bertanggung jawab"
     },
-    { 
+    {
         id: 5,
         label: "Setting",
         icon: "pi pi-cog",

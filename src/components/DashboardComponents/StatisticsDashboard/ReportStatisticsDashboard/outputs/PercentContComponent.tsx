@@ -13,10 +13,9 @@ interface PercenContProps {
 const statusColors: {
     [key: string]: string
 } = {
-    NotStarted: "bg-red-100 text-red-800",
-    InProcess: "bg-yellow-100 text-yellow-800",
-    Complete: "bg-green-100 text-green-800",
-    Hold: "bg-blue-100 text-blue-800",
+    Open: "bg-red-100 text-red-800",
+    OnProcess: "bg-yellow-100 text-yellow-800",
+    Closed: "bg-green-100 text-green-800",
     Abnormality: "text-white bg-yellow-500",
     "5R": "text-white bg-indigo-400",
     Safety: "text-white bg-orange-400"

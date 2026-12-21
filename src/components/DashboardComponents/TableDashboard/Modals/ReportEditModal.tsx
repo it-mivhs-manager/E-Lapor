@@ -73,7 +73,7 @@ export default function ReportEditModal() {
   const handleSave = async () => {
     if(!report) return;
     
-    if (formState.status === ReportStatus.Complete) {
+    if (formState.status === ReportStatus.Closed) {
       setReportId(report.id);
       return;
     }

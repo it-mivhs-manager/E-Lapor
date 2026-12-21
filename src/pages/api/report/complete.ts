@@ -46,7 +46,7 @@ export async function POST({ request, cookies, clientAddress }: APIContext) {
     result[key] = value.valueOf();
   }
   const parsed_result = ConfirmBodyType.safeParse(result);
-  if(!parsed_result.success) {
+  if (!parsed_result.success) {
     return create_response_status(400);
   }
 
@@ -128,16 +128,16 @@ export async function POST({ request, cookies, clientAddress }: APIContext) {
         id: report_id
       },
       data: {
-        status: ReportStatus.Complete,
+        status: ReportStatus.Closed,
         image_after_finish: image_file_path
       }
     });
 
     // Parse safely data in order to make sure its data structure
     const safe_parse_result = ReportData_TypeGuard.safeParse(update_result);
-    if(!safe_parse_result.success) {
-        console.log(`Did you forgot to change the report data type guard? error: ${safe_parse_result.error}`);
-        return create_response_status(500);
+    if (!safe_parse_result.success) {
+      console.log(`Did you forgot to change the report data type guard? error: ${safe_parse_result.error}`);
+      return create_response_status(500);
     }
   }
   catch (err) {

@@ -23,7 +23,7 @@ export default function PICRankTable() {
                 <td className="border-b border-gray-300 py-4 px-2 min-w-18 max-w-18">{picData.rank}.</td>
                 <td className="border-b border-gray-300 py-4 px-2 min-w-48 max-w-48 truncate">{picData.name}</td>
                 <td className="border-b border-gray-300 py-4 px-2 min-w-38 max-w-38">{picData.reportCountTotal}</td>
-                <td className="border-b border-gray-300 py-4 px-2 min-w-38 max-w-38">{picData.reportCountByStatus.Complete}</td>
+                <td className="border-b border-gray-300 py-4 px-2 min-w-38 max-w-38">{picData.reportCountByStatus.Closed}</td>
               </tr>;
             })}
           </tbody>

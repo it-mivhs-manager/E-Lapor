@@ -241,5 +241,15 @@
       "improvements": [],
       "adjustments": ["Change the name from E-Lapor to AyoCare", "Change the structure of the exported data in Export Tab"]
     }
+  },
+  {
+    "version": "1.9.1",
+    "date": "20 December 2026",
+    "changes": {
+      "features": [],
+      "fixes": [],
+      "improvements": [],
+      "adjustments": ["Change the Report Status values to 'Open', 'Closed', and 'On Process'"]
+    }
   }
 ]

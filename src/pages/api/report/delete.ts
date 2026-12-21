@@ -8,28 +8,28 @@ import { account_to_api_privillage, AccountAPIPrivillage } from "../../../types/
 export async function DELETE({ request, clientAddress }: APIContext) {
     // Verify user_token
     const cookies = get_cookies_from_request(request);
-      
+
     const [verification_result, verification_output, user_data] = await verify_user_data_token(cookies ? (cookies["user_token"] ?? "") : "");
-    if(!verification_result) {
-        if(verification_output === APIResultType.DatabaseError) {
+    if (!verification_result) {
+        if (verification_output === APIResultType.DatabaseError) {
             return create_response_status(503);
         }
-        else if(verification_output === APIResultType.InternalServerError) {
+        else if (verification_output === APIResultType.InternalServerError) {
             return create_response_status(500);
         }
-        
-        return create_response_status(401);
-    }
-      
-    // Verify user role
-    if(!account_to_api_privillage[user_data.role].includes(AccountAPIPrivillage.DeleteReport)) {
+
         return create_response_status(401);
     }
 
-    
+    // Verify user role
+    if (!account_to_api_privillage[user_data.role].includes(AccountAPIPrivillage.DeleteReport)) {
+        return create_response_status(401);
+    }
+
+
     // Get the required data
     const { report_id } = await request.json();
-    if(!report_id) {
+    if (!report_id) {
         return create_response_status(400);
     }
 
@@ -42,25 +42,24 @@ export async function DELETE({ request, clientAddress }: APIContext) {
             }
         });
     }
-    catch(err) {
-        if(err instanceof Prisma.PrismaClientInitializationError) {
+    catch (err) {
+        if (err instanceof Prisma.PrismaClientInitializationError) {
             return create_response_status(503);
         }
         console.error(`There's an error when trying to get report data. Error: ${err}`);
         return create_response_status(500);
     }
 
-    if(!report_data) {
+    if (!report_data) {
         return create_response_status(404);
     }
 
     // Delete image if exists
-    if(report_data.image) {
+    if (report_data.image) {
         const form_data = new FormData();
         form_data.append("image_location", report_data.image);
 
-        const report_num = (await prisma.report.findMany()).length;
-        const server_token = process_server_token(report_num);
+        const server_token = process_server_token();
 
         let response;
         try {
@@ -73,17 +72,17 @@ export async function DELETE({ request, clientAddress }: APIContext) {
                 body: form_data
             });
         }
-        catch(err) {            
+        catch (err) {
             console.error(`There's an error when trying to request delete image. Error: ${err}`);
             return create_response_status(500);
         }
-    
-        if(!response.ok) {
+
+        if (!response.ok) {
             console.error(`There's an error when trying to delete image. Error text: ${await response.text()}`);
             return create_response_status(response.status);
         }
     }
-    
+
 
     // Delete the data
     try {
@@ -93,14 +92,14 @@ export async function DELETE({ request, clientAddress }: APIContext) {
             }
         });
     }
-    catch(err) {
-        if(err instanceof Prisma.PrismaClientInitializationError) {
+    catch (err) {
+        if (err instanceof Prisma.PrismaClientInitializationError) {
             return create_response_status(503);
         }
         console.error(`There's an error when trying to delete report data. Error: ${err}`);
         return create_response_status(500);
     }
-    
+
 
     // Record Activity
     try {
@@ -111,14 +110,14 @@ export async function DELETE({ request, clientAddress }: APIContext) {
             user_id: user_data.id
         });
     }
-    catch(err) {
+    catch (err) {
         if (err instanceof Prisma.PrismaClientValidationError) {
             return create_response_status(400);
         }
-        else if(err instanceof Prisma.PrismaClientInitializationError) {
+        else if (err instanceof Prisma.PrismaClientInitializationError) {
             return create_response_status(503);
         }
-        
+
         console.error(`There's an error when trying to add activity record data. Error: ${err}`);
         return create_response_status(500);
     }
